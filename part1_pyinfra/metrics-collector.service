@@ -1,0 +1,19 @@
+[Unit]
+Description=Metrics Collector Health Endpoint
+After=network.target
+
+[Service]
+Type=simple
+User=nobody
+Group=nogroup
+WorkingDirectory=/opt/metrics_collector
+ExecStart=/usr/bin/python3 /opt/metrics_collector/metrics_collector.py
+Environment=PYTHONUNBUFFERED=1
+Restart=always
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=metrics-collector
+
+[Install]
+WantedBy=multi-user.target
